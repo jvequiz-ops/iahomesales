@@ -1,13 +1,15 @@
 "use strict";
 /* Dónde se guardan fotos y videos.
-   En local, en la carpeta servidor/fotos. En producción (cuando existe BLOB_READ_WRITE_TOKEN), en Vercel Blob,
+   En local, en la carpeta servidor/fotos. En producción (cuando el proyecto tiene un almacén Blob conectado:
+   BLOB_STORE_ID con la identidad del propio despliegue, o la clave clásica BLOB_READ_WRITE_TOKEN), en Vercel Blob,
    porque las funciones de Vercel no tienen disco que persista. En la base se guarda el nombre del archivo
    (local) o la URL completa (nube); `url()` convierte cualquiera de los dos en la dirección que usa el navegador. */
 const fs = require("node:fs");
 const path = require("node:path");
 
 const TOKEN = process.env.BLOB_READ_WRITE_TOKEN || "";
-const EN_NUBE = !!TOKEN;
+const EN_NUBE = !!(TOKEN || process.env.BLOB_STORE_ID);
+const credencial = () => (TOKEN ? { token: TOKEN } : {});   // sin clave, la librería usa la identidad del despliegue
 const MIME = { ".jpg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".mp4": "video/mp4", ".webm": "video/webm" };
 let DIR = null;
 
@@ -21,13 +23,13 @@ const SQL_URL = "CASE WHEN f.archivo LIKE 'https://%' THEN f.archivo ELSE '/foto
 async function guardar(nombre, datos) {
   if (!EN_NUBE) { fs.writeFileSync(path.join(DIR, nombre), datos); return nombre; }
   const { put } = require("@vercel/blob");
-  const r = await put("propiedades/" + nombre, datos, { access: "public", token: TOKEN, contentType: MIME[path.extname(nombre)], addRandomSuffix: false });
+  const r = await put("propiedades/" + nombre, datos, Object.assign({ access: "public", contentType: MIME[path.extname(nombre)], addRandomSuffix: false }, credencial()));
   return r.url;
 }
 
 async function borrar(archivo) {
   try {
-    if (esRemoto(archivo)) { if (EN_NUBE) await require("@vercel/blob").del(archivo, { token: TOKEN }); }
+    if (esRemoto(archivo)) { if (EN_NUBE) await require("@vercel/blob").del(archivo, credencial()); }
     else fs.rmSync(path.join(DIR, archivo), { force: true });
   } catch (e) { console.error("No se pudo borrar " + archivo + ": " + e.message); }
 }
