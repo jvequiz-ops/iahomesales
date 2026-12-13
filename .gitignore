@@ -1,0 +1,16 @@
+# La base de datos tiene cuentas y datos de clientes: nunca se sube al repositorio.
+servidor/*.db
+servidor/*.db-wal
+servidor/*.db-shm
+servidor/fotos/
+node_modules/
+.claude/
+.env
+.env.*
+.vercel
+# Anuncios de terceros (referencia de mercado): no son inventario propio y no se publican.
+datos/anuncios-e24.js
+datos/generar_anuncios.py
+public/
+# Presentación de negocio (cifras y estrategia): no va a un repositorio público.
+presentacion/

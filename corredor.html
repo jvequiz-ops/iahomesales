@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal de corredores · IA Brokers Homes</title>
+<link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body data-modo="corredor">
+
+<header class="cabecera">
+  <div class="ancho">
+    <div class="marca">
+      <span class="marca-sello">IA</span>
+      <div><strong>Portal de corredores</strong><small id="adm-quien"></small></div>
+    </div>
+    <nav class="puertas" role="tablist" aria-label="Secciones">
+      <button role="tab" data-sec="propiedades" aria-selected="true">Mis propiedades</button>
+      <button role="tab" data-sec="solicitudes" aria-selected="false">Solicitudes</button>
+      <button role="tab" data-sec="colaboracion" aria-selected="false">Colaboración</button>
+    </nav>
+    <div class="cuenta"><a class="cuenta-enlace" href="/">Ver el sitio</a></div>
+  </div>
+</header>
+
+<main class="ancho">
+  <p class="vacio" id="adm-bloqueo" hidden></p>
+
+  <section id="cor-acceso" hidden>
+    <h1>Publica tus propiedades</h1>
+    <p class="bajada">Para corredores de bienes raíces con licencia en Panamá. Verificamos tu licencia antes de habilitarte; después cargas tus propiedades con fotos, video y recorrido 3D, recibes las solicitudes de tus clientes y puedes compartir comisión con otros corredores.</p>
+    <div class="cor-acceso">
+      <form class="formulario panel-form" id="f-cor-registro">
+        <h2>Registrarme como corredor</h2>
+        <label>Nombre y apellido <input type="text" name="nombre" maxlength="80" autocomplete="name" required></label>
+        <label>Número de licencia de corredor <input type="text" name="licencia" maxlength="40" required></label>
+        <label>Empresa o agencia (opcional) <input type="text" name="empresa" maxlength="100" autocomplete="organization"></label>
+        <label>Teléfono o WhatsApp <input type="tel" name="telefono" maxlength="30" autocomplete="tel" required></label>
+        <label>Correo <input type="email" name="correo" maxlength="160" autocomplete="email" required></label>
+        <label>Contraseña <input type="password" name="clave" minlength="8" maxlength="200" autocomplete="new-password" required></label>
+        <p class="nota">Mínimo 8 caracteres. Tu nombre, licencia y teléfono se muestran en tus anuncios.</p>
+        <p class="error" id="cor-registro-error" role="alert"></p>
+        <button class="boton" type="submit">Crear cuenta de corredor</button>
+      </form>
+      <form class="formulario panel-form" id="f-cor-entrar">
+        <h2>Ya tengo cuenta</h2>
+        <label>Correo <input type="email" name="correo" maxlength="160" autocomplete="email" required></label>
+        <label>Contraseña <input type="password" name="clave" maxlength="200" autocomplete="current-password" required></label>
+        <p class="error" id="cor-entrar-error" role="alert"></p>
+        <button class="boton" type="submit">Entrar</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="sec" id="propiedades" hidden>
+    <h1>Mis propiedades</h1>
+    <p class="vacio" id="cor-pendiente" hidden></p>
+    <details class="panel" id="nueva-caja">
+      <summary>Publicar una propiedad</summary>
+      <form class="formulario rejilla-form" id="f-propiedad">
+        <label>Operación <select name="op"><option value="venta">Venta</option><option value="alquiler">Alquiler</option></select></label>
+        <label class="ancho-2">Título <input name="titulo" maxlength="120" required></label>
+        <label>Zona <input name="zona" maxlength="60" required placeholder="Ej. Costa del Este"></label>
+        <label>Corregimiento <input name="corregimiento" maxlength="60" placeholder="Ej. Juan Díaz"></label>
+        <label>Precio (USD) <input type="number" name="precio" min="1" required></label>
+        <label>Metros² <input type="number" name="m2" min="5" step="0.01" required></label>
+        <label>Recámaras <input type="number" name="rec" min="0" required></label>
+        <label>Baños <input type="number" name="banos" min="0" step="0.5" required></label>
+        <label>Parqueos <input type="number" name="parqueos" min="0"></label>
+        <label>Estado <select name="estado"><option value="desconocido">No indicado</option><option value="remodelado">Remodelado</option><option value="nuevo">A estrenar</option></select></label>
+        <label class="check"><input type="checkbox" name="amoblado"> Amoblado</label>
+        <label class="check"><input type="checkbox" name="mascotas"> Acepta mascotas</label>
+        <label>Comisión que compartes (%) <input type="number" name="colaboracion" min="0" max="100" step="0.5" placeholder="Opcional"></label>
+        <p class="error ancho-3" id="prop-error" role="alert"></p>
+        <button class="boton" type="submit">Guardar propiedad</button>
+      </form>
+    </details>
+    <form class="filtros" id="f-buscar">
+      <label>Buscar <input type="search" name="q" placeholder="Título o zona"></label>
+      <label>Operación <select name="op"><option value="">Todas</option><option value="venta">Venta</option><option value="alquiler">Alquiler</option></select></label>
+      <input type="hidden" name="fuente" value="">
+    </form>
+    <p class="conteo" id="n-propiedades"></p>
+    <div class="tabla-caja"><table id="t-propiedades"></table></div>
+  </section>
+
+  <section class="sec" id="solicitudes" hidden>
+    <h1>Solicitudes</h1>
+    <p class="bajada">Visitas y consultas de clientes sobre tus propiedades. Las nuevas salen primero.</p>
+    <div class="tabla-caja"><table id="t-solicitudes"></table></div>
+  </section>
+
+  <section class="sec" id="colaboracion" hidden>
+    <h1>Bolsa de colaboración</h1>
+    <p class="bajada">Propiedades de otros corredores que comparten comisión. Si tienes un cliente para alguna, escribe al corredor que la publica. El acuerdo de comisión es entre ustedes.</p>
+    <div class="tabla-caja"><table id="t-colaboracion"></table></div>
+  </section>
+</main>
+
+<dialog id="dlg-medios" class="grande" aria-labelledby="medios-titulo">
+  <div class="cmp-cabeza">
+    <h2 id="medios-titulo">Fotos, video y 3D</h2>
+    <button class="enlace" type="button" id="medios-cerrar">Cerrar</button>
+  </div>
+  <p class="datos" id="medios-propiedad"></p>
+
+  <form class="formulario subir" id="f-subir">
+    <label>Qué vas a subir
+      <select name="tipo">
+        <option value="foto">Fotos de la propiedad</option>
+        <option value="video">Video (MP4 o WebM, hasta 300 MB)</option>
+        <option value="360">Foto 360° (panorámica equirectangular)</option>
+        <option value="antes">Remodelación: foto de ANTES</option>
+        <option value="despues">Remodelación: imagen de DESPUÉS (propuesta)</option>
+      </select>
+    </label>
+    <label>Archivos <input type="file" name="archivos" multiple required></label>
+    <button class="boton" type="submit">Subir</button>
+    <p class="nota" id="subir-estado" role="status"></p>
+  </form>
+
+  <div id="medios-lista"></div>
+
+  <form class="formulario" id="f-ficha">
+    <label>Recorrido 3D o video en línea (enlace de Matterport, Kuula o YouTube)
+      <input type="url" name="recorrido" maxlength="500" placeholder="https://my.matterport.com/show/?m=…"></label>
+    <label>Descripción <textarea name="descripcion" rows="6" maxlength="3000"></textarea></label>
+    <div class="ia-caja" id="ia-caja" hidden>
+      <label>Notas para la IA (opcional): lo que no se ve en las fotos
+        <input type="text" name="notas" maxlength="1000" placeholder="Ej. piso 18, vista al mar, a dos cuadras del metro"></label>
+      <button class="enlace" type="button" id="ia-redactar">Redactar con IA</button>
+      <div id="ia-resultado" hidden>
+        <p class="nota">Título propuesto: <b id="ia-titulo"></b> <button class="enlace" type="button" id="ia-usar-titulo">Usar este título</button></p>
+        <details><summary>Versión en inglés</summary><p class="ia-ingles" id="ia-ingles"></p></details>
+        <p class="nota">Texto generado por IA: revisa que todo sea cierto antes de guardar.</p>
+      </div>
+    </div>
+    <p class="error" id="ficha-error" role="alert"></p>
+    <button class="boton" type="submit">Guardar enlace y descripción</button>
+  </form>
+</dialog>
+
+<div class="aviso-flotante" id="aviso" role="status" hidden></div>
+
+<script src="datos/datos.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

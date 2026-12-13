@@ -1,0 +1,86 @@
+/* Portal de administración: tablas y formularios sobre los estilos del sitio. */
+.sec h1 { margin-bottom: 14px; }
+.sec .bajada { margin-bottom: 18px; }
+.sub-titulo { font-size: 17px; margin: 22px 0 10px; }
+.resumen.cuatro { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.conteo { color: var(--suave); font-size: 14px; margin: 14px 2px 8px; }
+
+.tabla-caja { background: var(--papel); border: 1px solid var(--linea); border-radius: var(--radio); overflow-x: auto; box-shadow: var(--sombra); }
+.tabla-caja table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tabla-caja th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--suave); padding: 10px 14px; border-bottom: 1px solid var(--linea); white-space: nowrap; }
+.tabla-caja td { padding: 10px 14px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+.tabla-caja tr:last-child td { border-bottom: 0; }
+.tabla-caja td small { display: block; color: var(--suave); }
+.tabla-caja td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tabla-caja th.num { text-align: right; }
+.tabla-caja .detalle { max-width: 340px; overflow-wrap: anywhere; }
+.tabla-caja select, .tabla-caja input[type="number"] { min-width: 0; padding: 5px 8px; font-size: 14px; }
+.tabla-caja input[type="number"] { width: 120px; text-align: right; }
+.tabla-caja tr.oculta td { color: var(--suave); background: #faf8f4; }
+.tabla-caja .enlace { padding: 5px 10px; font-size: 13px; }
+.tabla-caja .peligro { color: #a3311f; border-color: #e4b8b0; }
+.celda-acciones { display: flex; gap: 6px; flex-wrap: wrap; }
+.sin-filas { padding: 24px; text-align: center; color: var(--suave); }
+
+.subir { grid-template-columns: 1.2fr 1.4fr auto; align-items: end; background: var(--fondo); border-radius: 10px; padding: 14px; margin: 10px 0 6px; }
+.subir .nota { grid-column: 1 / -1; margin: 0; }
+#medios-lista h3 { font-size: 14px; margin: 16px 0 8px; }
+.medios { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.medio { position: relative; border: 1px solid var(--linea); border-radius: 10px; overflow: hidden; background: #111819; aspect-ratio: 4 / 3; }
+.medio img, .medio video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.medio button { position: absolute; top: 6px; right: 6px; background: rgba(255,255,255,.95); }
+#f-ficha { margin-top: 20px; border-top: 1px solid var(--linea); padding-top: 14px; }
+#f-ficha .boton { justify-self: start; }
+@media (max-width: 760px) { .subir { grid-template-columns: 1fr; } }
+
+details.panel { margin-bottom: 16px; }
+details.panel summary { cursor: pointer; font-weight: 600; }
+.rejilla-form { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; margin-top: 14px; }
+.rejilla-form .ancho-2 { grid-column: span 2; }
+.rejilla-form .ancho-3 { grid-column: 1 / -1; }
+.rejilla-form .boton { justify-self: start; }
+
+@media (max-width: 760px) {
+  .resumen.cuatro { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rejilla-form { grid-template-columns: 1fr; }
+  .rejilla-form .ancho-2 { grid-column: auto; }
+  .puertas { overflow-x: auto; }
+  .puertas button { flex: 0 0 auto; padding: 8px 12px; }
+}
+
+/* ---------- Portal de corredores y redactor con IA ---------- */
+.cor-acceso { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; align-items: start; margin-top: 18px; }
+.panel-form { background: #fff; border: 1px solid var(--linea); border-radius: 12px; padding: 18px; }
+.panel-form h2 { font-size: 17px; margin: 0 0 4px; }
+.ia-caja { display: grid; gap: 8px; background: var(--fondo); border-radius: 10px; padding: 12px; }
+.ia-caja > button { justify-self: start; }
+.ia-ingles { white-space: pre-line; font-size: 14px; margin: 8px 0 0; }
+@media (max-width: 760px) { .cor-acceso { grid-template-columns: 1fr; } }
+
+/* ---------- Portal de proveedores ---------- */
+fieldset.opciones { border: 1px solid var(--linea); border-radius: 10px; padding: 10px 12px; display: grid; gap: 6px; margin: 0; }
+fieldset.opciones legend { font-size: 13px; font-weight: 600; padding: 0 4px; }
+#f-pv-perfil { max-width: 640px; }
+td select[data-asignar] { max-width: 220px; }
+@media (max-width: 760px) { .resumen.cuatro { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- Identidad compartida con el sitio ---------- */
+.tabla-caja { box-shadow: none; }
+.tabla-caja th { font-size: 11px; letter-spacing: .12em; }
+.sec h1, #pv-acceso h1, #cor-acceso h1 { font-size: clamp(28px, 3.6vw, 40px); }
+.panel-form h2 { font-family: var(--serif); font-weight: 500; font-size: 22px; margin: 0 0 4px; }
+@media (max-width: 760px) { .puertas button { flex: 0 0 auto; padding: 10px 10px 12px; } }
+
+/* ---------- Cotización, factura y comisiones ---------- */
+.cobro { min-width: 230px; }
+.cobro-form { display: grid; gap: 6px; margin-top: 6px; max-width: 260px; }
+.cobro-form input { font: inherit; font-size: 13px; padding: 7px 9px; border: 1px solid var(--linea); border-radius: var(--radio); background: var(--papel); min-width: 0; width: 100%; }
+.cobro-form .enlace { justify-self: start; }
+tr.mes td { background: var(--fondo); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; color: var(--suave); }
+.cx-barra { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: end; margin-bottom: 14px; }
+.cx-barra .enlace { margin-left: auto; }
+@media print {
+  .cabecera, .cx-barra .enlace, #aviso, [data-anular], .cuenta { display: none !important; }
+  body { background: #fff; }
+  .tabla-caja { border: 0; overflow: visible; }
+}

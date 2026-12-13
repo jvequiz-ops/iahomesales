@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA Brokers Homes · Compra, alquila, remodela y cuida tu propiedad en Panamá</title>
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<header class="cabecera">
+  <div class="ancho">
+    <div class="marca">
+      <span class="marca-sello">IA</span>
+      <div>
+        <strong id="cfg-nombre">IA Brokers Homes</strong>
+        <small id="cfg-lema"></small>
+      </div>
+    </div>
+    <nav class="puertas" role="tablist" aria-label="Qué buscas">
+      <button role="tab" data-puerta="comprar" aria-selected="true">Comprar</button>
+      <button role="tab" data-puerta="alquilar" aria-selected="false">Alquilar</button>
+      <button role="tab" data-puerta="remodelar" aria-selected="false">Remodelar</button>
+      <button role="tab" data-puerta="servicios" aria-selected="false">Servicios</button>
+      <button role="tab" data-puerta="publicar" aria-selected="false">Publicar</button>
+    </nav>
+    <div class="cuenta" id="cuenta"></div>
+  </div>
+</header>
+
+<div class="perfil-barra">
+  <div class="ancho">
+    <span class="perfil-titulo" id="perfil-titulo">Tu perfil</span>
+    <div class="perfiles" id="perfiles" role="group" aria-labelledby="perfil-titulo"></div>
+    <span class="perfil-desc" id="perfil-desc"></span>
+  </div>
+</div>
+
+<main class="ancho">
+
+  <!-- ================= COMPRAR ================= -->
+  <section id="comprar" class="puerta" role="tabpanel">
+    <div class="portada">
+      <h1>Compra viendo el costo completo</h1>
+      <p class="bajada">Cada apartamento muestra su precio, lo que costaría dejarlo a tu gusto y cuánto vale uno nuevo del mismo tamaño en la zona.</p>
+    </div>
+    <form class="filtros" id="f-comprar">
+      <label>Zona <select name="zona"></select></label>
+      <label>Presupuesto (USD) <input type="number" name="max" min="0" step="5000" placeholder="Sin límite"></label>
+      <label>Recámaras mínimas
+        <select name="rec"><option value="0">Cualquiera</option><option>1</option><option>2</option><option>3</option><option>4</option></select>
+      </label>
+      <label>Ordenar por
+        <select name="orden"><option value="rec" hidden>Recomendación</option><option value="total" selected>Costo total</option><option value="precio">Precio</option><option value="m2">Precio por m²</option></select>
+      </label>
+      <label class="check"><input type="checkbox" name="conRemo" checked> Contar la remodelación en el presupuesto</label>
+    </form>
+    <div class="resumen" id="s-comprar"></div>
+    <div class="rejilla" id="l-comprar"></div>
+  </section>
+
+  <!-- ================= ALQUILAR ================= -->
+  <section id="alquilar" class="puerta" role="tabpanel" hidden>
+    <div class="portada">
+      <h1>Alquila lo que encaja contigo</h1>
+      <p class="bajada">Dinos qué necesitas y ordenamos los apartamentos por afinidad, con el precio por metro comparado con el promedio de la ciudad.</p>
+    </div>
+    <form class="filtros" id="f-alquilar">
+      <label>Zona preferida <select name="zona"></select></label>
+      <label>Presupuesto mensual (USD) <input type="number" name="max" min="0" step="50" placeholder="Sin límite"></label>
+      <label>Recámaras
+        <select name="rec"><option value="0">Cualquiera</option><option>1</option><option>2</option><option>3</option><option>4</option></select>
+      </label>
+      <label class="check"><input type="checkbox" name="amoblado"> Amoblado</label>
+      <label class="check"><input type="checkbox" name="mascotas"> Menciona mascotas</label>
+    </form>
+    <div class="resumen" id="s-alquilar"></div>
+    <div class="rejilla" id="l-alquilar"></div>
+  </section>
+
+  <!-- ================= REMODELAR ================= -->
+  <section id="remodelar" class="puerta" role="tabpanel" hidden>
+    <div class="portada">
+      <h1>Remodela con talleres verificados</h1>
+      <p class="bajada">Arma tu remodelación por partidas. El motor de La Red de Welconcept elige hasta tres talleres para cada una.</p>
+    </div>
+    <div class="dos-col">
+      <form class="panel" id="f-remodelar">
+        <p class="origen" id="r-origen" hidden></p>
+        <div class="reco" id="r-reco" hidden></div>
+        <div class="fila">
+          <label>Metros cuadrados <input type="number" name="m2" min="20" value="90" required></label>
+          <label>Recámaras <input type="number" name="rec" min="0" value="2" required></label>
+          <label>Baños <input type="number" name="banos" min="1" step="0.5" value="2" required></label>
+        </div>
+        <fieldset>
+          <legend>Partidas</legend>
+          <div id="r-partidas"></div>
+        </fieldset>
+        <div class="total">
+          <span>Estimado</span>
+          <strong id="r-total">$0</strong>
+        </div>
+        <p class="nota">Estimado con supuestos, no es una cotización.</p>
+        <button class="boton" type="button" id="r-solicitar" hidden>Enviar solicitud al corredor</button>
+        <a class="enlace centro" id="r-enviar" target="_blank" rel="noopener">Pedir propuestas por WhatsApp</a>
+      </form>
+      <div>
+        <div class="bloque" id="r-visual" hidden></div>
+        <div id="r-talleres"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SERVICIOS ================= -->
+  <section id="servicios" class="puerta" role="tabpanel" hidden>
+    <h1>Todo lo que tu propiedad necesita</h1>
+    <p class="bajada">Reparaciones, mantenimiento, decoración y seguros con proveedores verificados. Tú pides; el corredor asigna a quien corresponde y lo ves en tu cuenta.</p>
+
+    <div class="dos-col">
+      <div>
+        <form class="bloque formulario" id="f-servicio">
+          <h3>Pedir un servicio</h3>
+          <label>Qué necesitas
+            <select name="tipo">
+              <option value="reparacion">Reparación</option>
+              <option value="mantenimiento">Mantenimiento</option>
+              <option value="decoracion">Decoración</option>
+              <option value="avaluo">Avalúo o peritaje</option>
+              <option value="legal">Abogado o trámite</option>
+            </select>
+          </label>
+          <label>Área <select name="area"></select></label>
+          <label>Zona o edificio <input type="text" name="zona" maxlength="120" required placeholder="Ej. PH Vista Mar, San Francisco"></label>
+          <label>Cuéntanos qué pasa <textarea name="detalle" rows="3" maxlength="1000" required></textarea></label>
+          <label class="check"><input type="checkbox" name="urgente"> Es urgente</label>
+          <p class="error" id="servicio-error" role="alert"></p>
+          <button class="boton" type="submit">Enviar solicitud</button>
+          <p class="sub" id="servicio-nota">Para remodelaciones completas usa la pestaña Remodelar, que arma el presupuesto por partidas.</p>
+        </form>
+
+        <div class="bloque" id="seguros">
+          <h3>Seguros: qué coberturas considerar</h3>
+          <label class="formulario">Tu situación <select id="seg-situacion"></select></label>
+          <ul class="lista coberturas" id="seg-lista"></ul>
+          <p class="sub">Orientación general, no una recomendación de póliza. La cobertura, la suma asegurada y el precio los define un corredor de seguros con licencia.</p>
+          <button class="boton" type="button" id="seg-cotizar">Pedir cotización a un corredor de seguros</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="bloque">
+          <h3>Proveedores verificados</h3>
+          <div class="perfiles" id="dir-filtros" role="group" aria-label="Tipo de servicio"></div>
+          <div id="dir-lista"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PUBLICAR ================= -->
+  <section id="publicar" class="puerta" role="tabpanel" hidden>
+    <h1>Publica tu propiedad o tu servicio</h1>
+    <p class="bajada">Si eres dueño, publica aquí para vender o alquilar, elige a tu corredor y sigue la guía paso a paso. Un corredor con licencia revisa cada ficha antes de que salga al público.</p>
+
+    <div class="dos-col">
+      <div>
+        <form class="bloque formulario" id="f-publicar">
+          <h3>Ficha de tu propiedad</h3>
+          <label>Quiero <select name="op"><option value="venta">Vender</option><option value="alquiler">Alquilar</option></select></label>
+          <label>Título <input type="text" name="titulo" maxlength="120" required placeholder="Ej. Apartamento de 2 recámaras con vista al mar"></label>
+          <label>Zona o barrio <input type="text" name="zona" maxlength="60" required placeholder="Ej. San Francisco"></label>
+          <label id="pub-precio">Precio (USD) <input type="number" name="precio" min="1" required></label>
+          <div class="pub-fila">
+            <label>m² <input type="number" name="m2" min="5" required></label>
+            <label>Recámaras <input type="number" name="rec" min="0" max="50" required></label>
+            <label>Baños <input type="number" name="banos" min="0" max="50" step="0.5" required></label>
+            <label>Parqueos <input type="number" name="parqueos" min="0" max="50"></label>
+          </div>
+          <label class="check"><input type="checkbox" name="amoblado"> Amoblado</label>
+          <label class="check"><input type="checkbox" name="mascotas"> Acepta mascotas</label>
+          <label>Descripción <textarea name="descripcion" rows="3" maxlength="3000" placeholder="Edificio, piso, vista, amenidades, estado"></textarea></label>
+          <label>Tu teléfono o WhatsApp <input type="tel" name="telefono" maxlength="30" autocomplete="tel" placeholder="Solo lo ve tu corredor"></label>
+          <label>Corredor que la gestiona <select name="corredor_id"></select></label>
+          <p class="sub">Tus datos de contacto no se publican: los interesados hablan con tu corredor. Las condiciones y la comisión las acuerdas directamente con él.</p>
+          <p class="error" id="publicar-error" role="alert"></p>
+          <button class="boton" type="submit">Enviar a revisión</button>
+        </form>
+
+        <div class="bloque">
+          <h3>¿Ofreces otra cosa?</h3>
+          <ul class="lista">
+            <li><span><b>Soy corredor de bienes raíces</b><small>Publica tu inventario y recibe clientes.</small></span><a class="enlace" href="/corredor">Portal de corredores</a></li>
+            <li><span><b>Ofrezco un servicio</b><small>Remodelación, decoración, mantenimiento, seguros, avalúos o trámites.</small></span><a class="enlace" href="/proveedor">Portal de proveedores</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <div class="bloque">
+          <h3>Mis propiedades</h3>
+          <div id="pub-mias"></div>
+        </div>
+        <div class="bloque">
+          <h3>Cómo vender tu propiedad, paso a paso</h3>
+          <ol class="lista" id="guia-venta"></ol>
+          <p class="sub">Orientación general, no asesoría legal ni fiscal. Los documentos e impuestos exactos de tu caso los confirma un abogado.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie ancho">
+  <p>Prototipo. Los anuncios son públicos de Encuentra24, capturados el <span id="cfg-captura"></span> como referencia de mercado: pertenecen a sus anunciantes y no son inventario propio. Los costos de remodelación son supuestos y los talleres son datos de muestra de La Red de Welconcept.</p>
+  <p>Operado por un corredor de bienes raíces con licencia en Panamá. <a href="/corredor">¿Eres corredor? Publica tus propiedades aquí</a>. <a href="/proveedor">¿Remodelas, decoras, reparas o vendes seguros? Ofrece tus servicios</a>.</p>
+</footer>
+
+<div class="barra-comparar" id="barra-comparar" hidden>
+  <div class="ancho">
+    <span id="bc-texto"></span>
+    <span class="bc-botones">
+      <button class="enlace" type="button" id="bc-limpiar">Quitar</button>
+      <button class="boton" type="button" id="bc-ver">Comparar</button>
+    </span>
+  </div>
+</div>
+
+<dialog id="comparador" aria-labelledby="cmp-titulo">
+  <div class="cmp-cabeza">
+    <h2 id="cmp-titulo">Comparación</h2>
+    <button class="enlace" type="button" id="cmp-cerrar">Cerrar</button>
+  </div>
+  <div id="cmp-cuerpo"></div>
+</dialog>
+
+<dialog id="ficha" class="grande" aria-labelledby="ficha-titulo">
+  <div class="cmp-cabeza">
+    <h2 id="ficha-titulo"></h2>
+    <button class="enlace" type="button" data-cerrar>Cerrar</button>
+  </div>
+  <div id="ficha-visor"></div>
+  <div id="ficha-datos"></div>
+</dialog>
+
+<dialog id="dlg-acceso" aria-labelledby="acceso-titulo">
+  <div class="cmp-cabeza">
+    <h2 id="acceso-titulo">Entrar</h2>
+    <button class="enlace" type="button" data-cerrar>Cerrar</button>
+  </div>
+  <p class="datos" id="acceso-motivo"></p>
+  <form class="formulario" id="f-acceso" data-modo="entrar">
+    <label class="solo-registro" hidden>Nombre y apellido <input type="text" name="nombre" maxlength="80" autocomplete="name"></label>
+    <label>Correo <input type="email" name="correo" maxlength="160" autocomplete="email" required></label>
+    <label class="solo-registro" hidden>Teléfono o WhatsApp (opcional) <input type="tel" name="telefono" maxlength="30" autocomplete="tel"></label>
+    <label>Contraseña <input type="password" name="clave" minlength="8" maxlength="200" autocomplete="current-password" required></label>
+    <p class="nota solo-registro" hidden>Mínimo 8 caracteres. Tus datos se usan solo para atender tus solicitudes.</p>
+    <p class="error" id="acceso-error" role="alert"></p>
+    <button class="boton" type="submit" id="acceso-enviar">Entrar</button>
+    <button class="enlace" type="button" id="acceso-cambiar">Crear una cuenta nueva</button>
+  </form>
+</dialog>
+
+<dialog id="dlg-visita" aria-labelledby="visita-titulo">
+  <div class="cmp-cabeza">
+    <h2 id="visita-titulo">Agendar visita</h2>
+    <button class="enlace" type="button" data-cerrar>Cerrar</button>
+  </div>
+  <p class="datos" id="visita-propiedad"></p>
+  <form class="formulario" id="f-visita">
+    <div class="fila dos">
+      <label>Día <input type="date" name="fecha" required></label>
+      <label>Hora preferida <input type="time" name="hora" value="10:00"></label>
+    </div>
+    <label>Comentario (opcional) <textarea name="detalle" rows="3" maxlength="1500"></textarea></label>
+    <p class="error" id="visita-error" role="alert"></p>
+    <button class="boton" type="submit">Solicitar visita</button>
+  </form>
+</dialog>
+
+<dialog id="dlg-oferta" aria-labelledby="oferta-titulo">
+  <div class="cmp-cabeza">
+    <h2 id="oferta-titulo">Hacer una oferta</h2>
+    <button class="enlace" type="button" data-cerrar>Cerrar</button>
+  </div>
+  <p class="datos" id="oferta-propiedad"></p>
+  <form class="formulario" id="f-oferta">
+    <label>Tu oferta (USD) <input type="number" name="monto" min="1" required></label>
+    <p class="sub" id="oferta-pct"></p>
+    <label>Condiciones (opcional) <textarea name="detalle" rows="3" maxlength="1500" placeholder="Ej. con financiamiento aprobado, fecha de entrega, qué incluye"></textarea></label>
+    <p class="sub">Es una propuesta para abrir la negociación, no un contrato: no te obliga a ti ni al dueño. El corredor te responde y lo ves en tu cuenta.</p>
+    <p class="error" id="oferta-error" role="alert"></p>
+    <button class="boton" type="submit">Enviar oferta</button>
+  </form>
+</dialog>
+
+<dialog id="dlg-micuenta" aria-labelledby="micuenta-titulo">
+  <div class="cmp-cabeza">
+    <h2 id="micuenta-titulo">Mi cuenta</h2>
+    <button class="enlace" type="button" data-cerrar>Cerrar</button>
+  </div>
+  <div id="micuenta-cuerpo"></div>
+  <div class="acciones separadas">
+    <button class="boton" type="button" id="salir">Cerrar sesión</button>
+    <button class="enlace" type="button" id="eliminar-cuenta">Eliminar mi cuenta</button>
+  </div>
+</dialog>
+
+<button class="asis-abrir" type="button" id="asis-abrir" aria-expanded="false" aria-controls="asistente" hidden>Asistente IA</button>
+<aside class="asistente" id="asistente" aria-label="Asistente de búsqueda" hidden>
+  <div class="cmp-cabeza">
+    <h2>Asistente de búsqueda</h2>
+    <button class="enlace" type="button" id="asis-cerrar">Cerrar</button>
+  </div>
+  <div class="asis-mensajes" id="asis-mensajes" aria-live="polite"></div>
+  <form id="f-asistente">
+    <label class="oculto-visual" for="asis-texto">Tu mensaje</label>
+    <textarea id="asis-texto" name="texto" rows="2" maxlength="1000" required placeholder="Ej. 2 recámaras en San Francisco, hasta $1,500 al mes, con mascota"></textarea>
+    <button class="boton" type="submit">Enviar</button>
+  </form>
+  <p class="asis-nota">Respuestas generadas por IA a partir del catálogo. Pueden tener errores: confirma los datos con el corredor.</p>
+</aside>
+
+<div class="aviso-flotante" id="aviso" role="status" hidden></div>
+
+<script src="datos/datos.js"></script>
+<script src="datos/anuncios.js"></script>
+<script src="datos/red-welconcept.js"></script>
+<script src="js/motor.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

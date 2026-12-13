@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal de proveedores · IA Brokers Homes</title>
+<link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<header class="cabecera">
+  <div class="ancho">
+    <div class="marca">
+      <span class="marca-sello">IA</span>
+      <div><strong>Portal de proveedores</strong><small id="pv-quien"></small></div>
+    </div>
+    <nav class="puertas" role="tablist" aria-label="Secciones" hidden>
+      <button role="tab" data-sec="trabajos" aria-selected="true">Solicitudes</button>
+      <button role="tab" data-sec="comisiones" aria-selected="false">Estado de cuenta</button>
+      <button role="tab" data-sec="perfil" aria-selected="false">Mi ficha</button>
+    </nav>
+    <div class="cuenta"><a class="cuenta-enlace" href="/">Ver el sitio</a></div>
+  </div>
+</header>
+
+<main class="ancho">
+  <p class="vacio" id="pv-bloqueo" hidden></p>
+
+  <section id="pv-acceso" hidden>
+    <h1>Ofrece tus servicios</h1>
+    <p class="bajada">Para quienes remodelan, decoran, reparan y dan mantenimiento, y para corredores de seguros, avaluadores y abogados. Revisamos tu ficha antes de habilitarte; después recibes aquí las solicitudes de clientes que te asignamos, con sus datos de contacto.</p>
+    <div class="cor-acceso">
+      <form class="formulario panel-form" id="f-pv-registro">
+        <h2>Registrarme como proveedor</h2>
+        <fieldset class="opciones">
+          <legend>Qué servicios ofreces</legend>
+          <label class="check"><input type="checkbox" name="categorias" value="remodelacion"> Remodelación</label>
+          <label class="check"><input type="checkbox" name="categorias" value="decoracion"> Decoración e interiorismo</label>
+          <label class="check"><input type="checkbox" name="categorias" value="mantenimiento"> Reparación y mantenimiento</label>
+          <label class="check"><input type="checkbox" name="categorias" value="seguros"> Seguros (corredor con licencia)</label>
+          <label class="check"><input type="checkbox" name="categorias" value="avaluos"> Avalúos y peritajes</label>
+          <label class="check"><input type="checkbox" name="categorias" value="legal"> Abogados y trámites (con idoneidad)</label>
+        </fieldset>
+        <label>Nombre y apellido <input type="text" name="nombre" maxlength="80" autocomplete="name" required></label>
+        <label>Empresa o taller (opcional) <input type="text" name="empresa" maxlength="100" autocomplete="organization"></label>
+        <label>Licencia o idoneidad (obligatoria para seguros y abogados) <input type="text" name="licencia" maxlength="40"></label>
+        <label>Especialidades <input type="text" name="especialidades" maxlength="300" placeholder="Ej. cocinas, plomería, aire acondicionado, pólizas de hogar"></label>
+        <label>Zonas que atiendes <input type="text" name="zonas" maxlength="300" placeholder="Ej. San Francisco, Costa del Este, Bella Vista"></label>
+        <label>Descripción breve <textarea name="descripcion" rows="3" maxlength="1000" placeholder="Años de experiencia, tipo de trabajos, garantías"></textarea></label>
+        <label>Teléfono o WhatsApp <input type="tel" name="telefono" maxlength="30" autocomplete="tel" required></label>
+        <label>Correo <input type="email" name="correo" maxlength="160" autocomplete="email" required></label>
+        <label>Contraseña <input type="password" name="clave" minlength="8" maxlength="200" autocomplete="new-password" required></label>
+        <p class="nota">Mínimo 8 caracteres. Tu nombre, empresa, especialidades y zonas se muestran en el directorio; tu teléfono solo lo ve el cliente cuya solicitud te asignamos.</p>
+        <p class="error" id="pv-registro-error" role="alert"></p>
+        <button class="boton" type="submit">Crear cuenta de proveedor</button>
+      </form>
+      <form class="formulario panel-form" id="f-pv-entrar">
+        <h2>Ya tengo cuenta</h2>
+        <label>Correo <input type="email" name="correo" maxlength="160" autocomplete="email" required></label>
+        <label>Contraseña <input type="password" name="clave" maxlength="200" autocomplete="current-password" required></label>
+        <p class="error" id="pv-entrar-error" role="alert"></p>
+        <button class="boton" type="submit">Entrar</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="sec" id="trabajos" hidden>
+    <h1>Solicitudes asignadas</h1>
+    <p class="vacio" id="pv-pendiente" hidden></p>
+    <p class="bajada" id="pv-bajada">Clientes que te asignamos. Contáctalos, envíales tu cotización desde aquí y, cuando termines, registra tu factura fiscal: con eso el servicio queda cerrado.</p>
+    <div class="tabla-caja"><table id="t-trabajos"></table></div>
+  </section>
+
+  <section class="sec" id="comisiones" hidden>
+    <h1>Estado de cuenta</h1>
+    <p class="bajada">Servicios que facturaste a clientes de la plataforma y la comisión que corresponde a cada uno. La comisión se calcula sobre el monto facturado sin ITBMS.</p>
+    <div class="resumen" id="cx-datos"></div>
+    <div class="tabla-caja"><table id="t-comisiones"></table></div>
+  </section>
+
+  <section class="sec" id="perfil" hidden>
+    <h1>Mi ficha</h1>
+    <p class="bajada">Así apareces en el directorio de servicios del sitio.</p>
+    <form class="formulario panel-form" id="f-pv-perfil">
+      <fieldset class="opciones">
+        <legend>Qué servicios ofreces</legend>
+        <label class="check"><input type="checkbox" name="categorias" value="remodelacion"> Remodelación</label>
+        <label class="check"><input type="checkbox" name="categorias" value="decoracion"> Decoración e interiorismo</label>
+        <label class="check"><input type="checkbox" name="categorias" value="mantenimiento"> Reparación y mantenimiento</label>
+        <label class="check"><input type="checkbox" name="categorias" value="seguros"> Seguros (corredor con licencia)</label>
+        <label class="check"><input type="checkbox" name="categorias" value="avaluos"> Avalúos y peritajes</label>
+        <label class="check"><input type="checkbox" name="categorias" value="legal"> Abogados y trámites (con idoneidad)</label>
+      </fieldset>
+      <label>Empresa o taller <input type="text" name="empresa" maxlength="100"></label>
+      <label>Licencia o idoneidad <input type="text" name="licencia" maxlength="40"></label>
+      <label>Especialidades <input type="text" name="especialidades" maxlength="300"></label>
+      <label>Zonas que atiendes <input type="text" name="zonas" maxlength="300"></label>
+      <label>Descripción breve <textarea name="descripcion" rows="3" maxlength="1000"></textarea></label>
+      <p class="error" id="pv-perfil-error" role="alert"></p>
+      <button class="boton" type="submit">Guardar ficha</button>
+    </form>
+  </section>
+</main>
+
+<div class="aviso-flotante" id="aviso" role="status" hidden></div>
+<script src="js/proveedor.js"></script>
+</body>
+</html>

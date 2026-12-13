@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Administración · IA Brokers Homes</title>
+<link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body data-modo="admin">
+
+<header class="cabecera">
+  <div class="ancho">
+    <div class="marca">
+      <span class="marca-sello">IA</span>
+      <div><strong>Administración</strong><small id="adm-quien"></small></div>
+    </div>
+    <nav class="puertas" role="tablist" aria-label="Secciones">
+      <button role="tab" data-sec="resumen" aria-selected="true">Resumen</button>
+      <button role="tab" data-sec="solicitudes" aria-selected="false">Solicitudes</button>
+      <button role="tab" data-sec="propiedades" aria-selected="false">Propiedades</button>
+      <button role="tab" data-sec="corredores" aria-selected="false">Corredores</button>
+      <button role="tab" data-sec="proveedores" aria-selected="false">Proveedores</button>
+      <button role="tab" data-sec="comisiones" aria-selected="false">Comisiones</button>
+      <button role="tab" data-sec="comentarios" aria-selected="false">Comentarios</button>
+      <button role="tab" data-sec="clientes" aria-selected="false">Clientes</button>
+      <button role="tab" data-sec="talleres" aria-selected="false">Talleres</button>
+    </nav>
+    <div class="cuenta"><a class="cuenta-enlace" href="/">Ver el sitio</a></div>
+  </div>
+</header>
+
+<main class="ancho">
+  <p class="vacio" id="adm-bloqueo" hidden></p>
+
+  <section class="sec" id="resumen">
+    <h1>Resumen</h1>
+    <div class="resumen cuatro" id="res-datos"></div>
+    <h2 class="sub-titulo">Propiedades más guardadas</h2>
+    <div class="tabla-caja"><table id="res-guardadas"></table></div>
+  </section>
+
+  <section class="sec" id="solicitudes" hidden>
+    <h1>Solicitudes</h1>
+    <p class="bajada">Visitas y servicios que piden los clientes. Las de remodelación, decoración, reparación, mantenimiento, seguros, avalúos y trámites las asignas a un proveedor aprobado, que las recibe en su portal.</p>
+    <div class="tabla-caja"><table id="t-solicitudes"></table></div>
+  </section>
+
+  <section class="sec" id="propiedades" hidden>
+    <h1>Propiedades</h1>
+    <details class="panel" id="nueva-caja">
+      <summary>Agregar propiedad propia</summary>
+      <form class="formulario rejilla-form" id="f-propiedad">
+        <label>Operación <select name="op"><option value="venta">Venta</option><option value="alquiler">Alquiler</option></select></label>
+        <label class="ancho-2">Título <input name="titulo" maxlength="120" required></label>
+        <label>Zona <input name="zona" maxlength="60" required placeholder="Ej. Costa del Este"></label>
+        <label>Corregimiento <input name="corregimiento" maxlength="60" placeholder="Ej. Juan Díaz"></label>
+        <label>Precio (USD) <input type="number" name="precio" min="1" required></label>
+        <label>Metros² <input type="number" name="m2" min="5" step="0.01" required></label>
+        <label>Recámaras <input type="number" name="rec" min="0" required></label>
+        <label>Baños <input type="number" name="banos" min="0" step="0.5" required></label>
+        <label>Parqueos <input type="number" name="parqueos" min="0"></label>
+        <label>Estado <select name="estado"><option value="desconocido">No indicado</option><option value="remodelado">Remodelado</option><option value="nuevo">A estrenar</option></select></label>
+        <label class="check"><input type="checkbox" name="amoblado"> Amoblado</label>
+        <label class="check"><input type="checkbox" name="mascotas"> Acepta mascotas</label>
+        <label>Comisión que compartes (%) <input type="number" name="colaboracion" min="0" max="100" step="0.5" placeholder="Opcional"></label>
+        <p class="error ancho-3" id="prop-error" role="alert"></p>
+        <button class="boton" type="submit">Guardar propiedad</button>
+      </form>
+    </details>
+    <form class="filtros" id="f-buscar">
+      <label>Buscar <input type="search" name="q" placeholder="Título o zona"></label>
+      <label>Operación <select name="op"><option value="">Todas</option><option value="venta">Venta</option><option value="alquiler">Alquiler</option></select></label>
+      <label>Origen <select name="fuente"><option value="">Todos</option><option value="Propia">Propias</option><option value="Corredor">De corredores</option><option value="Propietario">De propietarios</option><option value="otros">De portales</option></select></label>
+    </form>
+    <p class="conteo" id="n-propiedades"></p>
+    <div class="tabla-caja"><table id="t-propiedades"></table></div>
+  </section>
+
+  <section class="sec" id="corredores" hidden>
+    <h1>Corredores</h1>
+    <p class="bajada">Corredores que pidieron publicar en el sitio. Verifica el número de licencia antes de aprobar: solo los aprobados aparecen en el catálogo.</p>
+    <div class="tabla-caja"><table id="t-corredores"></table></div>
+  </section>
+
+  <section class="sec" id="proveedores" hidden>
+    <h1>Proveedores de servicios</h1>
+    <p class="bajada">Quienes remodelan, decoran, reparan y aseguran. Revisa su ficha (y la licencia en el caso de seguros) antes de aprobar: solo los aprobados aparecen en el directorio y pueden recibir solicitudes.</p>
+    <div class="tabla-caja"><table id="t-proveedores"></table></div>
+  </section>
+
+  <section class="sec" id="comisiones" hidden>
+    <h1>Comisiones</h1>
+    <p class="bajada">Servicios cerrados con factura fiscal y la comisión de la plataforma sobre cada uno (monto sin ITBMS). Marca cada comisión cuando el proveedor la pague.</p>
+    <div class="resumen" id="cx-datos"></div>
+    <div class="cx-barra"><label>Mes <select id="cx-mes"></select></label><label>Proveedor <select id="cx-prov"></select></label><button class="enlace" type="button" id="cx-imprimir">Imprimir estado de cuenta</button></div>
+    <div class="tabla-caja"><table id="t-comisiones"></table></div>
+  </section>
+
+  <section class="sec" id="comentarios" hidden>
+    <h1>Comentarios</h1>
+    <p class="bajada">Lo que los clientes escriben en las fichas. Se publican al instante; aquí puedes borrar los que no correspondan.</p>
+    <div class="tabla-caja"><table id="t-comentarios"></table></div>
+  </section>
+
+  <section class="sec" id="clientes" hidden>
+    <h1>Clientes</h1>
+    <div class="tabla-caja"><table id="t-clientes"></table></div>
+  </section>
+
+  <section class="sec" id="talleres" hidden>
+    <h1>Talleres de La Red</h1>
+    <p class="bajada">Copia de solo lectura de la red de Welconcept. Se administra desde Welconcept.</p>
+    <div class="tabla-caja"><table id="t-talleres"></table></div>
+  </section>
+</main>
+
+<dialog id="dlg-medios" class="grande" aria-labelledby="medios-titulo">
+  <div class="cmp-cabeza">
+    <h2 id="medios-titulo">Fotos, video y 3D</h2>
+    <button class="enlace" type="button" id="medios-cerrar">Cerrar</button>
+  </div>
+  <p class="datos" id="medios-propiedad"></p>
+
+  <form class="formulario subir" id="f-subir">
+    <label>Qué vas a subir
+      <select name="tipo">
+        <option value="foto">Fotos de la propiedad</option>
+        <option value="video">Video (MP4 o WebM, hasta 300 MB)</option>
+        <option value="360">Foto 360° (panorámica equirectangular)</option>
+        <option value="antes">Remodelación: foto de ANTES</option>
+        <option value="despues">Remodelación: imagen de DESPUÉS (propuesta)</option>
+      </select>
+    </label>
+    <label>Archivos <input type="file" name="archivos" multiple required></label>
+    <button class="boton" type="submit">Subir</button>
+    <p class="nota" id="subir-estado" role="status"></p>
+  </form>
+
+  <div id="medios-lista"></div>
+
+  <form class="formulario" id="f-ficha">
+    <label>Recorrido 3D o video en línea (enlace de Matterport, Kuula o YouTube)
+      <input type="url" name="recorrido" maxlength="500" placeholder="https://my.matterport.com/show/?m=…"></label>
+    <label>Descripción <textarea name="descripcion" rows="6" maxlength="3000"></textarea></label>
+    <div class="ia-caja" id="ia-caja" hidden>
+      <label>Notas para la IA (opcional): lo que no se ve en las fotos
+        <input type="text" name="notas" maxlength="1000" placeholder="Ej. piso 18, vista al mar, a dos cuadras del metro"></label>
+      <button class="enlace" type="button" id="ia-redactar">Redactar con IA</button>
+      <div id="ia-resultado" hidden>
+        <p class="nota">Título propuesto: <b id="ia-titulo"></b> <button class="enlace" type="button" id="ia-usar-titulo">Usar este título</button></p>
+        <details><summary>Versión en inglés</summary><p class="ia-ingles" id="ia-ingles"></p></details>
+        <p class="nota">Texto generado por IA: revisa que todo sea cierto antes de guardar.</p>
+      </div>
+    </div>
+    <p class="error" id="ficha-error" role="alert"></p>
+    <button class="boton" type="submit">Guardar enlace y descripción</button>
+  </form>
+</dialog>
+
+<div class="aviso-flotante" id="aviso" role="status" hidden></div>
+
+<script src="datos/datos.js"></script>
+<script src="datos/red-welconcept.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
