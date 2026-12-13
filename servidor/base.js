@@ -7,7 +7,7 @@ const path = require("node:path");
 const crypto = require("node:crypto");
 
 const RAIZ = path.resolve(__dirname, "..");
-const ESQUEMA = "8";   // súbelo al añadir tablas o columnas: así el arranque no repite las migraciones
+const ESQUEMA = "9";   // súbelo al añadir tablas o columnas: así el arranque no repite las migraciones
 
 function conectar(url, token) {
   // Por red se usa el cliente HTTP puro (sin binarios nativos), que es el que conviene en funciones sin servidor.
@@ -136,16 +136,14 @@ async function abrir(destino, token) {
     ["cot_monto", "REAL"], ["cot_detalle", "TEXT"], ["cot_estado", "TEXT"],                              // cotización del proveedor
     ["factura_num", "TEXT"], ["factura_monto", "REAL"], ["factura_fecha", "TEXT"],                       // factura fiscal al cerrar
     ["comision_pct", "REAL"], ["comision", "REAL"], ["comision_cobrada", "INTEGER NOT NULL DEFAULT 0"]]); // comisión de la plataforma
-  if (remota) {
-    // La captura de Encuentra24 es solo referencia de mercado: nunca debe quedar en la base en línea.
-    await db.prepare("DELETE FROM propiedades WHERE fuente = 'Encuentra24'").run();
-  } else await sembrar(db);
+  await sembrar(db);
   await db.prepare("INSERT INTO meta (clave, valor) VALUES ('esquema', ?) ON CONFLICT(clave) DO UPDATE SET valor = excluded.valor").run(ESQUEMA);
   return db;
 }
 
-/* Solo en local y la primera vez: carga la captura de referencia de datos/anuncios-e24.js, si existe.
-   Ese archivo no va al repositorio, así que en producción el catálogo empieza vacío. */
+/* La primera vez, con el catálogo vacío: carga la captura de referencia de datos/anuncios-e24.js, si existe.
+   Ese archivo no va al repositorio público; solo llega a Vercel cuando se despliega desde esta computadora.
+   Cada anuncio conserva su fuente y el enlace al original. */
 async function sembrar(db) {
   if ((await db.prepare("SELECT COUNT(*) AS n FROM propiedades").get()).n > 0) return;
   const ruta = path.join(RAIZ, "datos", "anuncios-e24.js");

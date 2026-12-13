@@ -9,6 +9,5 @@ node_modules/
 .env.*
 public/
 presentacion/
-datos/anuncios-e24.js
 datos/generar_anuncios.py
 iniciar.bat
