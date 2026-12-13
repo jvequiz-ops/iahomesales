@@ -7,7 +7,7 @@ const path = require("node:path");
 const crypto = require("node:crypto");
 
 const RAIZ = path.resolve(__dirname, "..");
-const ESQUEMA = "7";   // súbelo al añadir tablas o columnas: así el arranque no repite las migraciones
+const ESQUEMA = "8";   // súbelo al añadir tablas o columnas: así el arranque no repite las migraciones
 
 function conectar(url, token) {
   // Por red se usa el cliente HTTP puro (sin binarios nativos), que es el que conviene en funciones sin servidor.
@@ -136,7 +136,10 @@ async function abrir(destino, token) {
     ["cot_monto", "REAL"], ["cot_detalle", "TEXT"], ["cot_estado", "TEXT"],                              // cotización del proveedor
     ["factura_num", "TEXT"], ["factura_monto", "REAL"], ["factura_fecha", "TEXT"],                       // factura fiscal al cerrar
     ["comision_pct", "REAL"], ["comision", "REAL"], ["comision_cobrada", "INTEGER NOT NULL DEFAULT 0"]]); // comisión de la plataforma
-  await sembrar(db);
+  if (remota) {
+    // La captura de Encuentra24 es solo referencia de mercado: nunca debe quedar en la base en línea.
+    await db.prepare("DELETE FROM propiedades WHERE fuente = 'Encuentra24'").run();
+  } else await sembrar(db);
   await db.prepare("INSERT INTO meta (clave, valor) VALUES ('esquema', ?) ON CONFLICT(clave) DO UPDATE SET valor = excluded.valor").run(ESQUEMA);
   return db;
 }

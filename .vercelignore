@@ -1,0 +1,14 @@
+# Lo que nunca se sube a Vercel desde esta computadora (Vercel no lee .gitignore).
+servidor/*.db
+servidor/*.db-wal
+servidor/*.db-shm
+servidor/fotos/
+node_modules/
+.claude/
+.env
+.env.*
+public/
+presentacion/
+datos/anuncios-e24.js
+datos/generar_anuncios.py
+iniciar.bat
